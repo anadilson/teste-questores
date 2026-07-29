@@ -62,5 +62,30 @@ BEGIN
 END;
 
 
+-- QUESTÃO - 4
+CREATE TABLE produtoregra (
+    id integer NOT NULL,
+    descricao VARCHAR(10),
+    CONSTRAINT pk_produtoregra PRIMARY KEY (id)
+);   
+ 
+CREATE TABLE produto (
+    id integer NOT NULL,
+    descricao VARCHAR(10),
+    id_produtoregra integer,
+	CONSTRAINT pk_produto PRIMARY KEY (id),
+	CONSTRAINT fk_id_produtoregra_produto FOREIGN KEY (id_produtoregra) REFERENCES produtoregra(id)
+);
+
+CREATE SEQUENCE gen_produto_id;
+
+CREATE OR ALTER TRIGGER trg_produto_id FOR produto
+BEFORE INSERT
+AS
+BEGIN
+  IF (NEW.ID IS NULL) THEN
+    NEW.ID = gen_id(gen_produto_id, 1);
+END;
+
 
 

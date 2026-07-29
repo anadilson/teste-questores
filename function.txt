@@ -1,0 +1,17 @@
+function ValidaCSTEmpresa(ACST, AEstadoEmpresa, AEstadoPessoa, ACFOP: string): Boolean;
+begin
+  Result := False;
+
+  if ((ACST = '010' and ((AEstadoEmpresa = 'PR') or (AEstadoPessoa = 'SP'))) or
+     ((ACST = '010' and ((AEstadoEmpresa = 'PR' or (AEstadoPessoa <> 'SC'))) or
+     ((ACST = '010' and ((AEstadoEmpresa = 'PR' or (AEstadoPessoa <> 'RJ'))) or
+     ((ACST = '020' and ((AEstadoEmpresa <> 'SP' and (AEstadoPessoa = 'SP))) then
+    Result := True
+  else
+    Result := False;
+
+
+Quetão 4
+
+https://questores.inhire.app/forms/test/Hkiu58hJ/7396a51c-03b9-4f18-b6ba-c8603cfa4247/be682934-6d01-4ce7-8aa3-f212da694de4
+

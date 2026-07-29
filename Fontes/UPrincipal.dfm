@@ -4579,6 +4579,10 @@ object FPrincipal: TFPrincipal
         Caption = '&Modelo'
         OnClick = Modelo1Click
       end
+      object Produtos1: TMenuItem
+        Caption = '&Produtos'
+        OnClick = Produtos1Click
+      end
     end
     object Vendas1: TMenuItem
       Caption = '&Vendas'
@@ -4587,6 +4591,10 @@ object FPrincipal: TFPrincipal
     object GerarScripts1: TMenuItem
       Caption = '&Gerar Scripts'
       OnClick = GerarScripts1Click
+    end
+    object ExcluiNoSorteados1: TMenuItem
+      Caption = '&Exclui N'#227'o Sorteados'
+      OnClick = ExcluiNoSorteados1Click
     end
     object Sair1: TMenuItem
       Caption = '&Sair'
