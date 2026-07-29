@@ -1,7 +1,7 @@
 object DM: TDM
   OnCreate = DataModuleCreate
   Height = 275
-  Width = 636
+  Width = 330
   object FDCon: TFDConnection
     ConnectionName = 'IBLocal'
     Params.Strings = (
@@ -43,49 +43,17 @@ object DM: TDM
     Left = 44
     Top = 16
   end
-  object QryAll: TFDQuery
-    Connection = FDCon
-    Left = 113
-    Top = 16
-  end
-  object QryPesquisa: TFDQuery
-    Connection = FDCon
-    SQL.Strings = (
-      '')
-    Left = 339
-    Top = 17
-  end
-  object DtsPesquisa: TDataSource
-    DataSet = CdsPesquisa
-    Left = 562
-    Top = 17
-  end
-  object DspPesquisa: TDataSetProvider
-    DataSet = QryPesquisa
-    Left = 414
-    Top = 17
-  end
-  object CdsPesquisa: TClientDataSet
-    Aggregates = <>
-    FieldDefs = <>
-    IndexDefs = <>
-    Params = <>
-    ProviderName = 'DspPesquisa'
-    StoreDefs = True
-    Left = 490
-    Top = 17
-  end
   object FDTrans: TFDTransaction
-    Left = 104
-    Top = 118
+    Left = 16
+    Top = 94
   end
   object FDPhysFBDriverLink: TFDPhysFBDriverLink
-    Left = 299
-    Top = 118
+    Left = 211
+    Top = 94
   end
   object FDGUIxWaitCursor: TFDGUIxWaitCursor
     Provider = 'Forms'
-    Left = 184
-    Top = 118
+    Left = 96
+    Top = 94
   end
 end

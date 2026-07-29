@@ -15,11 +15,6 @@ uses
 type
   TDM = class(TDataModule)
     FDCon: TFDConnection;
-    QryAll: TFDQuery;
-    QryPesquisa: TFDQuery;
-    DtsPesquisa: TDataSource;
-    DspPesquisa: TDataSetProvider;
-    CdsPesquisa: TClientDataSet;
     FDTrans: TFDTransaction;
     FDPhysFBDriverLink: TFDPhysFBDriverLink;
     FDGUIxWaitCursor: TFDGUIxWaitCursor;
