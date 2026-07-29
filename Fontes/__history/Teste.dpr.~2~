@@ -1,0 +1,25 @@
+program Teste;
+
+uses
+  MidasLib,  // MidasLib aquí
+  Vcl.Consts,
+  UTraducaoDialogs in 'UTraducaoDialogs.pas',
+  Forms,
+  Dialogs,
+  Windows,
+  UnitDtmCCP in 'UDM.pas' {DM: TDataModule},
+  UnitGslPro in 'UPrincipal.pas' {FPrincipal},
+  //UCliente in 'UCliente.pas' {FCliente};
+
+{$R *.RES}
+
+begin
+  Application.Initialize;
+
+  TTraducao.ChangeValues; // Anadilson Marx
+
+  Application.MainFormOnTaskbar := True;
+  Application.CreateForm(TFrmGslPro, FrmGslPro);
+  Application.CreateForm(TDtmCCP, DtmCCP);
+  Application.Run;
+end.
