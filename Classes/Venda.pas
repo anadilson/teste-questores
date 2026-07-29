@@ -409,30 +409,63 @@ begin
       qry.Open();
 
       FId := qry.Fields[0].AsInteger;
+      //end;
+
+      //"Abrindo" consulta.
+      qry.Close;
+      qry.SQL.Clear;
+      {
+      qry.SQL.Add(' update or insert into VENDA');
+      qry.SQL.Add('(id,');
+      qry.SQL.Add(' id_cliente,');
+      qry.SQL.Add(' id_modelo,');
+      qry.SQL.Add(' ano_lancamento,');
+      qry.SQL.Add(' quantidade_compra,');
+      qry.SQL.Add(' data_venda)');
+      qry.SQL.Add('values');
+      qry.SQL.Add('(:id,');
+      qry.SQL.Add(' :id_cliente,');
+      qry.SQL.Add(' :id_modelo,');
+      qry.SQL.Add(' :ano_lancamento,');
+      qry.SQL.Add(' :quantidade_compra,');
+      qry.SQL.Add(' :data_venda)');
+      qry.SQL.Add('matching');
+      qry.SQL.Add('(id ) ');
+      qry.SQL.Add('returning');
+      qry.SQL.Add(  'id');
+      }
+      qry.SQL.Add(' insert into VENDA');
+      qry.SQL.Add('(id,');
+      qry.SQL.Add(' id_cliente,');
+      qry.SQL.Add(' id_modelo,');
+      qry.SQL.Add(' ano_lancamento,');
+      qry.SQL.Add(' quantidade_compra,');
+      qry.SQL.Add(' data_venda)');
+      qry.SQL.Add('values');
+      qry.SQL.Add('(:id,');
+      qry.SQL.Add(' :id_cliente,');
+      qry.SQL.Add(' :id_modelo,');
+      qry.SQL.Add(' :ano_lancamento,');
+      qry.SQL.Add(' :quantidade_compra,');
+      qry.SQL.Add(' :data_venda)');
+
+    end else
+    begin
+      //"Abrindo" consulta.
+      qry.Close;
+      qry.SQL.Clear;
+
+      qry.SQL.Add('update VENDA set');
+      qry.SQL.Add(' insert into VENDA');
+      qry.SQL.Add(' id_cliente=::id_cliente,');
+      qry.SQL.Add(' id_modelo=:id_modelo,');
+      qry.SQL.Add(' ano_lancamento=:ano_lancamento,');
+      qry.SQL.Add(' quantidade_compra=:quantidade_compra,');
+      qry.SQL.Add(' data_venda=:data_venda');
+
+      qry.SQL.Add('where id=:id');
+
     end;
-
-    //"Abrindo" consulta.
-    qry.Close;
-    qry.SQL.Clear;
-
-    qry.SQL.Add(' update or insert into VENDA');
-    qry.SQL.Add('(id,');
-    qry.SQL.Add(' id_cliente,');
-    qry.SQL.Add(' id_modelo,');
-    qry.SQL.Add(' ano_lancamento,');
-    qry.SQL.Add(' quantidade_compra,');
-    qry.SQL.Add(' data_venda)');
-    qry.SQL.Add('values');
-    qry.SQL.Add('(:id,');
-    qry.SQL.Add(' :id_cliente,');
-    qry.SQL.Add(' :id_modelo,');
-    qry.SQL.Add(' :ano_lancamento,');
-    qry.SQL.Add(' :quantidade_compra,');
-    qry.SQL.Add(' :data_venda)');
-    qry.SQL.Add('matching');
-    qry.SQL.Add('(id ) ');
-    qry.SQL.Add('returning');
-    qry.SQL.Add(  'id');
 
     //"Definindo" parâmetro(s) da consulta.
     qry.ParamByName('id').AsInteger                 := FId;

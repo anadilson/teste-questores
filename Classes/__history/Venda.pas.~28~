@@ -29,6 +29,7 @@ type
     FId_modelo         : Integer;
     FAno_lancamento    : Smallint;
     FQuantidade_compra : Smallint;
+    FData_venda        : TDateTime;
 
     //Métodos privados "Set".
     procedure setId(AValue : Integer);
@@ -36,6 +37,7 @@ type
     procedure setId_modelo(AValue : Integer);
     procedure setAno_lancamento(AValue : Smallint);
     procedure setQuantidade_compra(AValue : Smallint);
+    procedure setData_venda(AValue : TDateTime);
 
     //Métodos privados "Get".
     function getId() : Integer;
@@ -43,6 +45,7 @@ type
     function getId_modelo() : Integer;
     function getAno_lancamento() : Smallint;
     function getQuantidade_compra() : Smallint;
+    function getData_venda() : TDateTime;
 
     //Construtor(es) e destrutor privados.
     constructor create(AFields : TFields); overload;
@@ -60,6 +63,7 @@ type
     property id_modelo          : Integer   read getId_modelo          write setId_modelo;
     property ano_lancamento     : Smallint  read getAno_lancamento     write setAno_lancamento;
     property quantidade_compra  : Smallint  read getQuantidade_compra  write setQuantidade_compra;
+    property data_venda         : TDateTime read getData_venda         write setData_venda;
 
     //Construtor(es) e destrutor públicos.
     constructor create(); overload;
@@ -137,6 +141,7 @@ begin
   FId_modelo         := AFields.FieldByName('id_modelo').AsInteger;
   FAno_lancamento    := AFields.FieldByName('ano_lancamento').AsInteger;
   FQuantidade_compra := AFields.FieldByName('quantidade_compra').AsInteger;
+  FData_venda        := AFields.FieldByName('data_venda').AsDateTime;
 end;
 
 procedure TVenda.setObject(AId : TField);
@@ -387,18 +392,43 @@ begin
     qry.Close;
     qry.SQL.Clear;
 
+    qry.SQL.Add('select * from VENDA');
+    qry.SQL.Add('where id=:id');
+
+    //"Definindo" parâmetro(s) da(s) consulta(s).
+    qry.ParamByName('id').AsInteger := FId;
+
+    qry.Open();
+
+    //Verificando a (Pre)Existencia da classe.
+    if qry.IsEmpty then
+    begin
+      qry.Close;
+      qry.SQL.Clear;
+      qry.SQL.Add('SELECT NEXT VALUE FOR GEN_VENDA_ID FROM RDB$DATABASE');
+      qry.Open();
+
+      FId := qry.Fields[0].AsInteger;
+    end;
+
+    //"Abrindo" consulta.
+    qry.Close;
+    qry.SQL.Clear;
+
     qry.SQL.Add(' update or insert into VENDA');
     qry.SQL.Add('(id,');
     qry.SQL.Add(' id_cliente,');
     qry.SQL.Add(' id_modelo,');
     qry.SQL.Add(' ano_lancamento,');
-    qry.SQL.Add(' quantidade_compra)');
+    qry.SQL.Add(' quantidade_compra,');
+    qry.SQL.Add(' data_venda)');
     qry.SQL.Add('values');
     qry.SQL.Add('(:id,');
     qry.SQL.Add(' :id_cliente,');
     qry.SQL.Add(' :id_modelo,');
     qry.SQL.Add(' :ano_lancamento,');
-    qry.SQL.Add(' :quantidade_compra)');
+    qry.SQL.Add(' :quantidade_compra,');
+    qry.SQL.Add(' :data_venda)');
     qry.SQL.Add('matching');
     qry.SQL.Add('(id ) ');
     qry.SQL.Add('returning');
@@ -410,6 +440,7 @@ begin
     qry.ParamByName('id_modelo').AsInteger          := FId_modelo;
     qry.ParamByName('ano_lancamento').AsSmallint    := FAno_lancamento;
     qry.ParamByName('quantidade_compra').AsSmallint := FQuantidade_compra;
+    qry.ParamByName('data_venda').AsDateTime        := FData_venda;
 
     try
       qry.ExecSQL;
@@ -436,6 +467,7 @@ begin
   FId_modelo          := 0;
   FAno_lancamento     := 0;
   FQuantidade_compra  := 0;
+  FData_venda         := 0;
 end;
 
 procedure TVenda.copyFromObject(AObject : TVenda);
@@ -448,6 +480,7 @@ begin
   FId_modelo         := AObject.FId_modelo;
   FAno_lancamento    := AObject.FAno_lancamento;
   FQuantidade_compra := AObject.FQuantidade_compra;
+  FData_venda        := AObject.FData_venda;
 end;
 
 class function TVenda.getConsulta() : String;
@@ -467,6 +500,11 @@ begin
 
   //Destruindo instancia dos objetos.
   FreeAndNil(consulta);
+end;
+
+function TVenda.getData_venda: TDateTime;
+begin
+  Result := FData_venda;
 end;
 
 class function TVenda.getList(AConsulta : String) : TObjectList<TVenda>;
@@ -541,6 +579,11 @@ end;
 procedure TVenda.setAno_lancamento(AValue : Smallint);
 begin
   FAno_lancamento := AValue;
+end;
+
+procedure TVenda.setData_venda(AValue: TDateTime);
+begin
+  FData_venda := AValue;
 end;
 
 procedure TVenda.setQuantidade_compra(AValue : Smallint);
